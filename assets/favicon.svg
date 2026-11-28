@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="PyArud Favicon">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#136F6A"/>
+      <stop offset="100%" stop-color="#0B3E3C"/>
+    </linearGradient>
+    <linearGradient id="goldStar" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FAE09E"/>
+      <stop offset="100%" stop-color="#D49A34"/>
+    </linearGradient>
+  </defs>
+  <!-- Andalusian Emerald Badge -->
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#bgGrad)" stroke="url(#goldStar)" stroke-width="2.5"/>
+  <!-- Prosodic Circle -->
+  <circle cx="32" cy="32" r="23" fill="none" stroke="url(#goldStar)" stroke-opacity="0.65" stroke-width="1.5" stroke-dasharray="10 5"/>
+  <!-- 8-Point Star -->
+  <rect x="20" y="20" width="24" height="24" rx="2" fill="none" stroke="#FAF7F1" stroke-width="2.4"/>
+  <rect x="20" y="20" width="24" height="24" rx="2" transform="rotate(45 32 32)" fill="none" stroke="url(#goldStar)" stroke-width="2.4"/>
+  <!-- Inner Core -->
+  <circle cx="32" cy="32" r="6.8" fill="#0B3E3C" stroke="#FAF7F1" stroke-width="1.5"/>
+  <line x1="29.4" y1="35.3" x2="34.6" y2="28.7" stroke="#FAE09E" stroke-width="2.4" stroke-linecap="round"/>
+</svg>
