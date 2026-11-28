@@ -78,10 +78,7 @@ ALDIWAN_80_POEMS = {
             "title": "صِراعٌ",
             "url": "https://www.aldiwan.net/poem167188.html",
             "verses": [
-                [
-                    "#ديوان_حديث_النّفس",
-                    "#صِراع #كلمات محمود العكور"
-                ],
+                # Removed scraped social-media hashtag header line ("#ديوان_حديث_النّفس")
                 [
                     "أَرَتْنِي تَصَارِيفُ الزَّمَانِ حَقِيقَتِي",
                     "وَلَمَّا انْتَهَتْ مِنِّي نَفَتْنِي لِغُرْبَةِ"
@@ -609,7 +606,10 @@ ALDIWAN_80_POEMS = {
             ]
         },
         {
-            "meter": "mutakareb",
+            # Al-Diwan mislabel (filed under mutakareb); actual classical meter is Al-Mujtath:
+            # صِهْيُونُ طَالَ التَّمَادِي = 1010110 1011010 (مستفعِ لن فاعلاتن)
+            # صَلَاتَهُمْ فِي البِعَادِ = 110110 1011010 (متفعِ لن فاعلاتن)
+            "meter": "mujtath",
             "poet": "محسن علي السهيمي",
             "title": "صهيون",
             "url": "https://www.aldiwan.net/poem161483.html",
@@ -691,7 +691,10 @@ ALDIWAN_80_POEMS = {
             ]
         },
         {
-            "meter": "rajaz",
+            # Al-Diwan mislabel (filed under rajaz); Al-Ma'arri's Luzumiyyat poem is Al-Saree:
+            # تُضْحِ الثَعالي خائِفاتٍ لَها = 1010110 1010110 10110 (مستفعلن مستفعلن فاعلن)
+            # وَتُذعِرُ الخِشفَ وَأُمَّ الطُلَيّ = 110110 101110 101100 (متفعلن مفتعلن فاعلانْ)
+            "meter": "saree",
             "poet": "أبو العلاء المعري",
             "title": "الدهر لا تأمنه لقوة",
             "url": "https://www.aldiwan.net/poem23624.html",
@@ -887,7 +890,10 @@ ALDIWAN_80_POEMS = {
             ]
         },
         {
-            "meter": "khafeef",
+            # Al-Diwan mislabel (filed under khafeef); verse 2 is pure Salim Al-Ramal:
+            # ذِكْرَيَاتٌ صَادَفَتْ قَلْبِي وَلَاحَتْ / مِثْلَ بَرْقٍ فِي السَّمَاوَاتِ الْعِظَامِ
+            # = 1011010 1011010 1011010 × 2 (فاعلاتن × 3 × 2); verse 1 is metrically irregular.
+            "meter": "ramal",
             "poet": "صالح بن محسن الجهني",
             "title": "عاد بي الشوق وذكرى ميامي",
             "url": "https://www.aldiwan.net/poem155625.html",
@@ -969,7 +975,9 @@ ALDIWAN_80_POEMS = {
             ]
         },
         {
-            "meter": "saree",
+            # Al-Diwan mislabel (filed under saree); Imru' al-Qays's famous poem is Al-Mutakareb:
+            # لِمَنْ طَلَلٌ دَاثِرٌ آيُهُ = 1101 11010 11010 110 (فعولُ فعولن فعولن فعو)
+            "meter": "mutakareb",
             "poet": "امرؤ القيس",
             "title": "لمن طلل داثر آيه",
             "url": "https://www.aldiwan.net/poem97390.html",
@@ -1067,7 +1075,9 @@ ALDIWAN_80_POEMS = {
             ]
         },
         {
-            "meter": "mujtath",
+            # Al-Diwan mislabel (filed under mujtath); Abu Firas's poem is Majzoo al-Ramal:
+            # صَاحِبٌ لَمَّا أَسَاءَ / أَتْبَعَ الدَّلْوَ الرَّشَاءَ = 1011010 1011010 × 2 (فاعلاتن × 2 × 2)
+            "meter": "ramal",
             "poet": "أبو فراس الحمداني",
             "title": "صاحب لما أساء",
             "url": "https://www.aldiwan.net/poem25383.html",
@@ -1090,12 +1100,13 @@ ALDIWAN_80_POEMS = {
             "title": "لِسَبْعٍ فِي العُلَا يَرْقَى",
             "url": "https://www.aldiwan.net/poem128802.html",
             "verses": [
+                # Cleaned scraped HTML &nbsp; entities
                 [
-                    "لِسَبْعٍ فِي العُلَا يَرْقَى&nbsp;&nbsp;&nbsp;",
+                    "لِسَبْعٍ فِي العُلَا يَرْقَى",
                     "وَقَلبِي مَنْ لَهُ يَرْقَى"
                 ],
                 [
-                    "عِطِشْتُ القُربَ هَل أَلْقَى&nbsp;&nbsp;&nbsp;",
+                    "عِطِشْتُ القُربَ هَل أَلْقَى",
                     "عَسَى بِالكَأسِ أَن أُسْقَى"
                 ]
             ]
@@ -1122,12 +1133,13 @@ ALDIWAN_80_POEMS = {
             "title": "وَقَلبِي فِي الهَوَى رَاسِخ",
             "url": "https://www.aldiwan.net/poem128176.html",
             "verses": [
+                # Cleaned scraped HTML &nbsp; entities
                 [
-                    "وَقَلبِي فِي الهَوَى رَاسِخ&nbsp;&nbsp;",
-                    "&nbsp; بِمَدْحِي فِيكُمُ شَامِخ"
+                    "وَقَلبِي فِي الهَوَى رَاسِخ",
+                    "بِمَدْحِي فِيكُمُ شَامِخ"
                 ],
                 [
-                    "وَعَينِي لَم تَرَى غَمضَاً&nbsp; &nbsp;&nbsp;",
+                    "وَعَينِي لَم تَرَى غَمضَاً",
                     "جُفُونِي دَمعُهَا نَاضِخ"
                 ]
             ]
@@ -1183,7 +1195,10 @@ ALDIWAN_80_POEMS = {
             ]
         },
         {
-            "meter": "mudhare",
+            # Al-Diwan mislabel (filed under mudhare); actual classical meter is Al-Mujtath:
+            # وَالحُبُّ أَفْضَلُ شَيْءٍ / لِمَنْ أَحَبَّ بِحَقِّ = 1010110 111010 / 110110 111010
+            # (مستفعِ لن فعلاتن / متفعِ لن فعلاتن — impossible in Al-Mudhare')
+            "meter": "mujtath",
             "poet": "عمر تقي الدين الرافعي",
             "title": "ملكت بالحب رقي",
             "url": "https://www.aldiwan.net/poem136183.html",
@@ -1249,7 +1264,9 @@ ALDIWAN_80_POEMS = {
     ],
     "mutadarak": [
         {
-            "meter": "mutadarak",
+            # Al-Diwan mislabel (filed under mutadarak); Al-Khansa's elegy is Majzoo al-Kamil:
+            # أَخَوَيْنِ كَالصَّقْرَيْنِ لَمْ / يَرَ نَاظِرٌ شَرْوَاهُمَا = 1110110 1010110 × 2 (متفاعلن مُتْفاعلن)
+            "meter": "kamel",
             "poet": "الخنساء",
             "title": "من حس لي الأخوين",
             "url": "https://www.aldiwan.net/poem21141.html",
@@ -1413,12 +1430,12 @@ ALDIWAN_80_POEMS = {
     ]
 }
 
-# Flatten into parameterized test cases: (meter_key, poem_dict)
+# Flatten into parameterized test cases: (verified_meter, poem_dict)
 ALL_CASES = []
 for meter_key, poems in ALDIWAN_80_POEMS.items():
     for idx, poem in enumerate(poems):
         test_id = f"{meter_key}_{idx+1}_{poem.get('poet', 'unknown')[:10]}"
-        ALL_CASES.append(pytest.param(meter_key, poem, id=test_id))
+        ALL_CASES.append(pytest.param(poem["meter"], poem, id=test_id))
 
 @pytest.mark.parametrize("expected_meter, poem_data", ALL_CASES)
 def test_aldiwan_unseen_poem(expected_meter, poem_data):

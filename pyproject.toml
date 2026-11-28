@@ -1,15 +1,49 @@
 [project]
 name = "pyarud"
-version = "1.0.0"
-description = "A Python library for Arabic prosody (Arud) analysis."
+version = "2.0.0"
+description = "A zero-dependency Python library for Arabic prosody (Arud) and rhyme (Qafiyah) analysis."
 readme = "README.md"
 requires-python = ">=3.12"
 license = { file = "LICENSE" }
 authors = [
-    { name = "Chouaieb Nemri", email = "chouaib.nemri@gmail.com" }
+    { name = "Chouaieb Nemri", email = "chouaib.nemri@gmail.com" },
+]
+keywords = [
+    "arabic",
+    "prosody",
+    "arud",
+    "arudh",
+    "poetry",
+    "scansion",
+    "qafiyah",
+    "meter",
+    "bahr",
+    "nlp",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Education",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Natural Language :: Arabic",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Text Processing :: Linguistic",
+    "Typing :: Typed",
 ]
 dependencies = []
 
+[project.urls]
+Homepage = "https://github.com/cnemri/pyarud"
+Documentation = "https://cnemri.github.io/pyarud/"
+Repository = "https://github.com/cnemri/pyarud"
+Issues = "https://github.com/cnemri/pyarud/issues"
+
+[project.scripts]
+pyarud = "pyarud.cli:main"
+arud = "pyarud.cli:main"
 
 [build-system]
 requires = ["hatchling"]
@@ -30,18 +64,31 @@ docs = [
     "mkdocstrings[python]>=0.24.0",
 ]
 
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.3.0",
+    "mypy>=1.9.0",
+]
+docs = [
+    "mkdocs>=1.5.0",
+    "mkdocs-material>=9.5.0",
+    "mkdocstrings[python]>=0.24.0",
+]
+
 [tool.ruff]
 line-length = 120
 target-version = "py312"
 
 [tool.ruff.lint]
-select = ["E", "F", "I", "B"]
+select = ["E", "W", "F", "I", "B", "UP", "RSE", "T10"]
 ignore = []
 
 [tool.mypy]
 python_version = "3.12"
-strict = false
+strict = true
 ignore_missing_imports = true
+exclude = ["^tests/", "^examples/"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

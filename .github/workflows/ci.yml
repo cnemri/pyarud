@@ -11,28 +11,28 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python-version: ["3.12"]
+        python-version: ["3.12", "3.13"]
 
     steps:
-    - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-    - name: Install uv
-      uses: astral-sh/setup-uv@v3
-      with:
-        enable-cache: true
-        cache-dependency-glob: "uv.lock"
+      - name: Install uv
+        uses: astral-sh/setup-uv@v3
+        with:
+          enable-cache: true
+          cache-dependency-glob: "uv.lock"
 
-    - name: Set up Python ${{ matrix.python-version }}
-      run: uv python install ${{ matrix.python-version }}
+      - name: Set up Python ${{ matrix.python-version }}
+        run: uv python install ${{ matrix.python-version }}
 
-    - name: Install dependencies
-      run: uv sync --all-extras --dev
+      - name: Install dependencies
+        run: uv sync --frozen --group dev
 
-    - name: Lint with Ruff
-      run: uv run ruff check .
+      - name: Lint with Ruff
+        run: uv run --frozen ruff check .
 
-    - name: Type check with mypy
-      run: uv run mypy .
+      - name: Type check with mypy (strict)
+        run: uv run --frozen mypy .
 
-    - name: Run tests
-      run: uv run pytest
+      - name: Run tests
+        run: uv run --frozen pytest

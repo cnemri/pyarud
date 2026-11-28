@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="PyArud Logo">
+  <defs>
+    <linearGradient id="goldArc" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F7DC94"/>
+      <stop offset="55%" stop-color="#E5B756"/>
+      <stop offset="100%" stop-color="#C88E2B"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer Al-Khalil Prosodic Circle -->
+  <circle cx="32" cy="32" r="28" fill="none" stroke="url(#goldArc)" stroke-width="2" stroke-dasharray="14 6 6 6" stroke-linecap="round"/>
+  <circle cx="32" cy="32" r="22.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="1"/>
+  <!-- 8-Point Andalusian Star (Rub el Hizb) -->
+  <rect x="19" y="19" width="26" height="26" rx="2.5" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"/>
+  <rect x="19" y="19" width="26" height="26" rx="2.5" transform="rotate(45 32 32)" fill="none" stroke="url(#goldArc)" stroke-width="2.2" stroke-linejoin="round"/>
+  <!-- Rhythmic Harakah (/) and Sukun (0) perimeter accents -->
+  <circle cx="32" cy="4" r="2.2" fill="#F7DC94"/>
+  <circle cx="60" cy="32" r="2.2" fill="#F7DC94"/>
+  <circle cx="32" cy="60" r="2.2" fill="#F7DC94"/>
+  <circle cx="4" cy="32" r="2.2" fill="#F7DC94"/>
+  <!-- Inner Prosodic Core: Harakah stroke & Sukun ring -->
+  <circle cx="32" cy="32" r="7.5" fill="#0A3F3D" fill-opacity="0.55" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="1.4"/>
+  <line x1="29.2" y1="35.6" x2="34.8" y2="28.4" stroke="#F7DC94" stroke-width="2.3" stroke-linecap="round"/>
+</svg>

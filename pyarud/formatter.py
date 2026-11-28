@@ -2,9 +2,11 @@
 Backward-compatibility shim for pyarud.formatter -> pyarud.formatters.console.
 """
 
-from .formatters.console import format_poem_report, format_verse_report
+from .formatters.console import Lang, Style, format_poem_report, format_verse_report
 
 __all__ = [
-    "format_verse_report",
+    "Lang",
+    "Style",
     "format_poem_report",
+    "format_verse_report",
 ]

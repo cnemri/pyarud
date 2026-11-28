@@ -1,0 +1,274 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 650" width="1080" height="650" role="img" aria-labelledby="title desc">
+  <title id="title">Al-Khalil's Five Prosodic Circles — الدوائر العروضية الخمس</title>
+  <desc id="desc">Schematic diagram of Al-Khalil ibn Ahmad al-Farahidi's five prosodic circles showing all 16 classical Arabic meters and all 6 opt-in Muhmal meters supported by PyArud.</desc>
+  <defs>
+    <linearGradient id="plateBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FCF9F2"/>
+      <stop offset="100%" stop-color="#F4EDE0"/>
+    </linearGradient>
+    <linearGradient id="tealRing" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#14736E"/>
+      <stop offset="100%" stop-color="#0C4A47"/>
+    </linearGradient>
+    <linearGradient id="goldAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#B98225"/>
+      <stop offset="50%" stop-color="#D8A444"/>
+      <stop offset="100%" stop-color="#B98225"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-6%" y="-6%" width="112%" height="114%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#132238" flood-opacity="0.07"/>
+    </filter>
+    <style>
+      .f-ar { font-family: 'Amiri', 'IBM Plex Sans Arabic', 'Traditional Arabic', serif; }
+      .f-ui { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+      .f-mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; }
+      .title-ar { font-size: 27px; font-weight: 700; fill: #0F5C58; }
+      .title-en { font-size: 13.5px; font-weight: 600; fill: #526275; letter-spacing: 0.08em; }
+      .circle-num { font-size: 11px; font-weight: 700; fill: #B47B1D; letter-spacing: 0.09em; }
+      .circle-ar { font-size: 21px; font-weight: 700; fill: #132238; }
+      .circle-en { font-size: 12px; font-weight: 600; fill: #4A5B6E; }
+      .rhythm-text { font-size: 10.5px; font-weight: 600; fill: #0F5C58; }
+      .pill-cls-ar { font-size: 13.5px; font-weight: 700; fill: #FFFFFF; }
+      .pill-cls-en { font-size: 10px; font-weight: 500; fill: #D7F0EC; }
+      .pill-muh-ar { font-size: 13px; font-weight: 700; fill: #7D520D; }
+      .pill-muh-en { font-size: 9.5px; font-weight: 600; fill: #9A6716; }
+      .legend-txt { font-size: 12px; font-weight: 600; fill: #2E4054; }
+    </style>
+  </defs>
+
+  <!-- Archival Manuscript Plate -->
+  <rect x="6" y="6" width="1068" height="638" rx="20" fill="url(#plateBg)" stroke="#D8CBB2" stroke-width="2"/>
+  <rect x="14" y="14" width="1052" height="622" rx="14" fill="none" stroke="#E5D9C3" stroke-width="1"/>
+
+  <!-- Subtle Geometric Corner Ornaments -->
+  <g stroke="#C89235" stroke-opacity="0.4" stroke-width="1.2" fill="none">
+    <path d="M 28 46 L 28 28 L 46 28"/>
+    <path d="M 1052 46 L 1052 28 L 1034 28"/>
+    <path d="M 28 604 L 28 622 L 46 622"/>
+    <path d="M 1052 604 L 1052 622 L 1034 622"/>
+  </g>
+
+  <!-- Header -->
+  <text x="540" y="54" text-anchor="middle" class="f-ar title-ar">الدَّوَائِرُ العَرُوضِيَّةُ الخَمْسُ لِلْخَلِيلِ بْنِ أَحْمَدَ</text>
+  <text x="540" y="76" text-anchor="middle" class="f-ui title-en">AL-KHALIL'S FIVE PROSODIC CIRCLES · 16 CLASSICAL BUHUR + 6 MUHMAL METERS</text>
+  <line x1="260" y1="90" x2="820" y2="90" stroke="url(#goldAccent)" stroke-width="1.5" stroke-opacity="0.7"/>
+
+  <!-- ==================== TOP ROW: CIRCLES 1, 2, 3 ==================== -->
+
+  <!-- CIRCLE 1: Al-Mukhtalif (المختلف) -->
+  <g transform="translate(34, 112)" filter="url(#cardShadow)">
+    <rect x="0" y="0" width="322" height="236" rx="14" fill="#FFFFFF" stroke="#E5DCCB" stroke-width="1.2"/>
+    <circle cx="72" cy="72" r="46" fill="#F4F9F8" stroke="url(#tealRing)" stroke-width="2.5"/>
+    <circle cx="72" cy="72" r="38" fill="none" stroke="#C28B2E" stroke-width="1.3" stroke-dasharray="7 4"/>
+    <circle cx="72" cy="26" r="3.5" fill="#C28B2E"/>
+    <circle cx="116" cy="58" r="3.5" fill="#0F5C58"/>
+    <circle cx="99" cy="109" r="3.5" fill="#0F5C58"/>
+    <circle cx="45" cy="109" r="3.5" fill="#C28B2E"/>
+    <circle cx="28" cy="58" r="3.5" fill="#0F5C58"/>
+    <text x="72" y="69" text-anchor="middle" class="f-ar" font-size="16" font-weight="700" fill="#0F5C58">المختلف</text>
+    <text x="72" y="86" text-anchor="middle" class="f-mono" font-size="9.5" fill="#5D6E82">5 + 7 beats</text>
+
+    <text x="134" y="34" class="f-ui circle-num">CIRCLE I</text>
+    <text x="134" y="59" class="f-ar circle-ar">دائرة المختلف</text>
+    <text x="134" y="77" class="f-ui circle-en">Al-Mukhtalif · 3 Classical + 2 Muhmal</text>
+    <text x="134" y="96" class="f-mono rhythm-text">11010 · 1101010</text>
+    <text x="134" y="111" class="f-ar" font-size="12.5" fill="#526275">فَعُولُنْ مَفَاعِيلُنْ</text>
+
+    <!-- Classical pills -->
+    <g transform="translate(16, 134)">
+      <rect x="0" y="0" width="92" height="38" rx="8" fill="#0F5C58"/>
+      <text x="46" y="17" text-anchor="middle" class="f-ar pill-cls-ar">الطويل</text>
+      <text x="46" y="31" text-anchor="middle" class="f-ui pill-cls-en">Taweel</text>
+
+      <rect x="99" y="0" width="92" height="38" rx="8" fill="#0F5C58"/>
+      <text x="145" y="17" text-anchor="middle" class="f-ar pill-cls-ar">المديد</text>
+      <text x="145" y="31" text-anchor="middle" class="f-ui pill-cls-en">Madeed</text>
+
+      <rect x="198" y="0" width="92" height="38" rx="8" fill="#0F5C58"/>
+      <text x="244" y="17" text-anchor="middle" class="f-ar pill-cls-ar">البسيط</text>
+      <text x="244" y="31" text-anchor="middle" class="f-ui pill-cls-en">Baseet</text>
+    </g>
+    <!-- Muhmal pills -->
+    <g transform="translate(16, 182)">
+      <rect x="0" y="0" width="141" height="38" rx="8" fill="#FDF5E4" stroke="#C28B2E" stroke-width="1.3" stroke-dasharray="4 3"/>
+      <text x="70.5" y="17" text-anchor="middle" class="f-ar pill-muh-ar">المستطيل</text>
+      <text x="70.5" y="31" text-anchor="middle" class="f-ui pill-muh-en">Mustateel (Muhmal)</text>
+
+      <rect x="149" y="0" width="141" height="38" rx="8" fill="#FDF5E4" stroke="#C28B2E" stroke-width="1.3" stroke-dasharray="4 3"/>
+      <text x="219.5" y="17" text-anchor="middle" class="f-ar pill-muh-ar">الممتد</text>
+      <text x="219.5" y="31" text-anchor="middle" class="f-ui pill-muh-en">Mumtadd (Muhmal)</text>
+    </g>
+  </g>
+
+  <!-- CIRCLE 2: Al-Mu'talif (المؤتلف) -->
+  <g transform="translate(379, 112)" filter="url(#cardShadow)">
+    <rect x="0" y="0" width="322" height="236" rx="14" fill="#FFFFFF" stroke="#E5DCCB" stroke-width="1.2"/>
+    <circle cx="72" cy="72" r="46" fill="#F4F9F8" stroke="url(#tealRing)" stroke-width="2.5"/>
+    <circle cx="72" cy="72" r="38" fill="none" stroke="#C28B2E" stroke-width="1.3" stroke-dasharray="10 5"/>
+    <circle cx="72" cy="26" r="3.5" fill="#0F5C58"/>
+    <circle cx="112" cy="95" r="3.5" fill="#0F5C58"/>
+    <circle cx="32" cy="95" r="3.5" fill="#C28B2E"/>
+    <text x="72" y="69" text-anchor="middle" class="f-ar" font-size="16" font-weight="700" fill="#0F5C58">المؤتلف</text>
+    <text x="72" y="86" text-anchor="middle" class="f-mono" font-size="9.5" fill="#5D6E82">7 × 3 beats</text>
+
+    <text x="134" y="34" class="f-ui circle-num">CIRCLE II</text>
+    <text x="134" y="59" class="f-ar circle-ar">دائرة المؤتلف</text>
+    <text x="134" y="77" class="f-ui circle-en">Al-Mu'talif · 2 Classical + 1 Muhmal</text>
+    <text x="134" y="96" class="f-mono rhythm-text">1101110 · 1110110</text>
+    <text x="134" y="111" class="f-ar" font-size="12.5" fill="#526275">مُفَاعَلَتُنْ · مُتَفَاعِلُنْ</text>
+
+    <g transform="translate(16, 134)">
+      <rect x="0" y="0" width="141" height="38" rx="8" fill="#0F5C58"/>
+      <text x="70.5" y="17" text-anchor="middle" class="f-ar pill-cls-ar">الوافر</text>
+      <text x="70.5" y="31" text-anchor="middle" class="f-ui pill-cls-en">Wafer</text>
+
+      <rect x="149" y="0" width="141" height="38" rx="8" fill="#0F5C58"/>
+      <text x="219.5" y="17" text-anchor="middle" class="f-ar pill-cls-ar">الكامل</text>
+      <text x="219.5" y="31" text-anchor="middle" class="f-ui pill-cls-en">Kamel</text>
+    </g>
+    <g transform="translate(16, 182)">
+      <rect x="0" y="0" width="290" height="38" rx="8" fill="#FDF5E4" stroke="#C28B2E" stroke-width="1.3" stroke-dasharray="4 3"/>
+      <text x="145" y="17" text-anchor="middle" class="f-ar pill-muh-ar">المتوفر</text>
+      <text x="145" y="31" text-anchor="middle" class="f-ui pill-muh-en">Mutawaffir (Muhmal)</text>
+    </g>
+  </g>
+
+  <!-- CIRCLE 3: Al-Mujtalab (المجتلب) -->
+  <g transform="translate(724, 112)" filter="url(#cardShadow)">
+    <rect x="0" y="0" width="322" height="236" rx="14" fill="#FFFFFF" stroke="#E5DCCB" stroke-width="1.2"/>
+    <circle cx="72" cy="72" r="46" fill="#F4F9F8" stroke="url(#tealRing)" stroke-width="2.5"/>
+    <circle cx="72" cy="72" r="38" fill="none" stroke="#C28B2E" stroke-width="1.3" stroke-dasharray="10 5"/>
+    <circle cx="72" cy="26" r="3.5" fill="#0F5C58"/>
+    <circle cx="112" cy="95" r="3.5" fill="#0F5C58"/>
+    <circle cx="32" cy="95" r="3.5" fill="#0F5C58"/>
+    <text x="72" y="69" text-anchor="middle" class="f-ar" font-size="16" font-weight="700" fill="#0F5C58">المجتلب</text>
+    <text x="72" y="86" text-anchor="middle" class="f-mono" font-size="9.5" fill="#5D6E82">7 × 3 beats</text>
+
+    <text x="134" y="34" class="f-ui circle-num">CIRCLE III</text>
+    <text x="134" y="59" class="f-ar circle-ar">دائرة المجتلب</text>
+    <text x="134" y="77" class="f-ui circle-en">Al-Mujtalab · 3 Classical</text>
+    <text x="134" y="96" class="f-mono rhythm-text">1101010 · 1010110 · 1011010</text>
+    <text x="134" y="111" class="f-ar" font-size="12.5" fill="#526275">مَفَاعِيلُنْ · مُسْتَفْعِلُنْ · فَاعِلَاتُنْ</text>
+
+    <g transform="translate(16, 134)">
+      <rect x="0" y="0" width="92" height="38" rx="8" fill="#0F5C58"/>
+      <text x="46" y="17" text-anchor="middle" class="f-ar pill-cls-ar">الهزج</text>
+      <text x="46" y="31" text-anchor="middle" class="f-ui pill-cls-en">Hazaj</text>
+
+      <rect x="99" y="0" width="92" height="38" rx="8" fill="#0F5C58"/>
+      <text x="145" y="17" text-anchor="middle" class="f-ar pill-cls-ar">الرجز</text>
+      <text x="145" y="31" text-anchor="middle" class="f-ui pill-cls-en">Rajaz</text>
+
+      <rect x="198" y="0" width="92" height="38" rx="8" fill="#0F5C58"/>
+      <text x="244" y="17" text-anchor="middle" class="f-ar pill-cls-ar">الرمل</text>
+      <text x="244" y="31" text-anchor="middle" class="f-ui pill-cls-en">Ramal</text>
+    </g>
+    <rect x="16" y="182" width="290" height="38" rx="8" fill="#F7F4EC" stroke="#E5DCCB" stroke-width="1"/>
+    <text x="161" y="205" text-anchor="middle" class="f-ui" font-size="11" font-weight="600" fill="#637386">All 3 rotations attested in classical poetry (0 Muhmal)</text>
+  </g>
+
+  <!-- ==================== BOTTOM ROW: CIRCLES 4 & 5 ==================== -->
+
+  <!-- CIRCLE 4: Al-Mushtabih (المشتبه) — Wide card for 6 Classical + 3 Muhmal -->
+  <g transform="translate(34, 370)" filter="url(#cardShadow)">
+    <rect x="0" y="0" width="667" height="206" rx="14" fill="#FFFFFF" stroke="#E5DCCB" stroke-width="1.2"/>
+    <circle cx="82" cy="103" r="54" fill="#F4F9F8" stroke="url(#tealRing)" stroke-width="2.5"/>
+    <circle cx="82" cy="103" r="45" fill="none" stroke="#C28B2E" stroke-width="1.3" stroke-dasharray="5 4"/>
+    <!-- 9 perimeter nodes (6 teal, 3 gold) -->
+    <circle cx="82" cy="49" r="3.4" fill="#0F5C58"/>
+    <circle cx="117" cy="61" r="3.4" fill="#0F5C58"/>
+    <circle cx="135" cy="94" r="3.4" fill="#0F5C58"/>
+    <circle cx="129" cy="130" r="3.4" fill="#0F5C58"/>
+    <circle cx="100" cy="154" r="3.4" fill="#0F5C58"/>
+    <circle cx="64" cy="154" r="3.4" fill="#0F5C58"/>
+    <circle cx="35" cy="130" r="3.4" fill="#C28B2E"/>
+    <circle cx="29" cy="94" r="3.4" fill="#C28B2E"/>
+    <circle cx="47" cy="61" r="3.4" fill="#C28B2E"/>
+    <text x="82" y="100" text-anchor="middle" class="f-ar" font-size="17" font-weight="700" fill="#0F5C58">المشتبه</text>
+    <text x="82" y="117" text-anchor="middle" class="f-mono" font-size="9.5" fill="#5D6E82">Watad Mafruq</text>
+
+    <text x="156" y="32" class="f-ui circle-num">CIRCLE IV</text>
+    <text x="235" y="32" class="f-ar" font-size="19" font-weight="700" fill="#132238">دائرة المشتبه</text>
+    <text x="348" y="32" class="f-ui circle-en">Al-Mushtabih · 6 Classical + 3 Muhmal</text>
+    <text x="156" y="52" class="f-mono rhythm-text">1010110 · 1010110 · 1010101</text>
+    <text x="378" y="52" class="f-ar" font-size="12.5" fill="#526275">مُسْتَفْعِلُنْ · مَفْعُولَاتُ · مُسْتَفْعِ لُنْ · فَاعِ لَاتُنْ</text>
+
+    <!-- 6 Classical pills (2 rows of 3) -->
+    <g transform="translate(156, 66)">
+      <rect x="0" y="0" width="158" height="36" rx="8" fill="#0F5C58"/>
+      <text x="79" y="16" text-anchor="middle" class="f-ar pill-cls-ar">السريع</text>
+      <text x="79" y="29" text-anchor="middle" class="f-ui pill-cls-en">Saree</text>
+
+      <rect x="167" y="0" width="158" height="36" rx="8" fill="#0F5C58"/>
+      <text x="246" y="16" text-anchor="middle" class="f-ar pill-cls-ar">المنسرح</text>
+      <text x="246" y="29" text-anchor="middle" class="f-ui pill-cls-en">Munsareh</text>
+
+      <rect x="334" y="0" width="158" height="36" rx="8" fill="#0F5C58"/>
+      <text x="413" y="16" text-anchor="middle" class="f-ar pill-cls-ar">الخفيف</text>
+      <text x="413" y="29" text-anchor="middle" class="f-ui pill-cls-en">Khafeef</text>
+
+      <rect x="0" y="44" width="158" height="36" rx="8" fill="#0F5C58"/>
+      <text x="79" y="60" text-anchor="middle" class="f-ar pill-cls-ar">المضارع</text>
+      <text x="79" y="73" text-anchor="middle" class="f-ui pill-cls-en">Mudhare</text>
+
+      <rect x="167" y="44" width="158" height="36" rx="8" fill="#0F5C58"/>
+      <text x="246" y="60" text-anchor="middle" class="f-ar pill-cls-ar">المقتضب</text>
+      <text x="246" y="73" text-anchor="middle" class="f-ui pill-cls-en">Muqtadheb</text>
+
+      <rect x="334" y="44" width="158" height="36" rx="8" fill="#0F5C58"/>
+      <text x="413" y="60" text-anchor="middle" class="f-ar pill-cls-ar">المجتث</text>
+      <text x="413" y="73" text-anchor="middle" class="f-ui pill-cls-en">Mujtath</text>
+    </g>
+
+    <!-- 3 Muhmal pills -->
+    <g transform="translate(156, 154)">
+      <rect x="0" y="0" width="158" height="36" rx="8" fill="#FDF5E4" stroke="#C28B2E" stroke-width="1.3" stroke-dasharray="4 3"/>
+      <text x="79" y="16" text-anchor="middle" class="f-ar pill-muh-ar">المتئد</text>
+      <text x="79" y="29" text-anchor="middle" class="f-ui pill-muh-en">Mutta'id (Muhmal)</text>
+
+      <rect x="167" y="0" width="158" height="36" rx="8" fill="#FDF5E4" stroke="#C28B2E" stroke-width="1.3" stroke-dasharray="4 3"/>
+      <text x="246" y="16" text-anchor="middle" class="f-ar pill-muh-ar">المنسرد</text>
+      <text x="246" y="29" text-anchor="middle" class="f-ui pill-muh-en">Munsarid (Muhmal)</text>
+
+      <rect x="334" y="0" width="158" height="36" rx="8" fill="#FDF5E4" stroke="#C28B2E" stroke-width="1.3" stroke-dasharray="4 3"/>
+      <text x="413" y="16" text-anchor="middle" class="f-ar pill-muh-ar">المطرد</text>
+      <text x="413" y="29" text-anchor="middle" class="f-ui pill-muh-en">Muttarid (Muhmal)</text>
+    </g>
+  </g>
+
+  <!-- CIRCLE 5: Al-Muttafiq (المتفق) -->
+  <g transform="translate(724, 370)" filter="url(#cardShadow)">
+    <rect x="0" y="0" width="322" height="206" rx="14" fill="#FFFFFF" stroke="#E5DCCB" stroke-width="1.2"/>
+    <circle cx="72" cy="70" r="44" fill="#F4F9F8" stroke="url(#tealRing)" stroke-width="2.5"/>
+    <circle cx="72" cy="70" r="36" fill="none" stroke="#C28B2E" stroke-width="1.3" stroke-dasharray="14 6"/>
+    <circle cx="72" cy="26" r="3.5" fill="#0F5C58"/>
+    <circle cx="72" cy="114" r="3.5" fill="#0F5C58"/>
+    <text x="72" y="67" text-anchor="middle" class="f-ar" font-size="16" font-weight="700" fill="#0F5C58">المتفق</text>
+    <text x="72" y="84" text-anchor="middle" class="f-mono" font-size="9.5" fill="#5D6E82">5 × 4 beats</text>
+
+    <text x="132" y="34" class="f-ui circle-num">CIRCLE V</text>
+    <text x="132" y="59" class="f-ar circle-ar">دائرة المتفق</text>
+    <text x="132" y="77" class="f-ui circle-en">Al-Muttafiq · 2 Classical</text>
+    <text x="132" y="96" class="f-mono rhythm-text">11010 · 10110</text>
+    <text x="132" y="111" class="f-ar" font-size="12.5" fill="#526275">فَعُولُنْ · فَاعِلُنْ</text>
+
+    <g transform="translate(16, 130)">
+      <rect x="0" y="0" width="141" height="58" rx="8" fill="#0F5C58"/>
+      <text x="70.5" y="25" text-anchor="middle" class="f-ar pill-cls-ar" font-size="15">المتقارب</text>
+      <text x="70.5" y="44" text-anchor="middle" class="f-ui pill-cls-en">Mutakareb</text>
+
+      <rect x="149" y="0" width="141" height="58" rx="8" fill="#0F5C58"/>
+      <text x="219.5" y="25" text-anchor="middle" class="f-ar pill-cls-ar" font-size="15">المتدارك</text>
+      <text x="219.5" y="44" text-anchor="middle" class="f-ui pill-cls-en">Mutadarak / Khabab</text>
+    </g>
+  </g>
+
+  <!-- Legend Footer -->
+  <g transform="translate(128, 594)">
+    <rect x="0" y="2" width="18" height="14" rx="4" fill="#0F5C58"/>
+    <text x="26" y="14" class="f-ui legend-txt">16 Classical Farahidian Buhur (default in MeterRegistry.classical())</text>
+
+    <rect x="505" y="2" width="18" height="14" rx="4" fill="#FDF5E4" stroke="#C28B2E" stroke-width="1.3" stroke-dasharray="3 2"/>
+    <text x="531" y="14" class="f-ui legend-txt">6 Opt-in Muhmal Meters (include_muhmal=True)</text>
+  </g>
+</svg>

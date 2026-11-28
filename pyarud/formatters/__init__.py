@@ -1,10 +1,12 @@
 """
-Formatters subpackage for reporting and console display.
+Formatters subpackage for reporting, console, compact, and Markdown display.
 """
 
-from .console import format_poem_report, format_verse_report
+from .console import Lang, Style, format_poem_report, format_verse_report
 
 __all__ = [
-    "format_verse_report",
+    "Lang",
+    "Style",
     "format_poem_report",
+    "format_verse_report",
 ]

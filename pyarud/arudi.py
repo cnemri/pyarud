@@ -1,9 +1,11 @@
 """
-Backwards-compatible Arudi module for PyArud.
-
-Re-exports ArudiConverter and phonetic utilities from pyarud.phonetics.
+Backward-compatibility shim for pyarud.arudi -> pyarud.core.phonetics.
 """
 
-from .phonetics import ArudiConverter
+from .core.phonetics import DEFAULT_ARUDI_REPLACEMENTS, ArudiAlignment, ArudiConverter
 
-__all__ = ["ArudiConverter"]
+__all__ = [
+    "ArudiAlignment",
+    "ArudiConverter",
+    "DEFAULT_ARUDI_REPLACEMENTS",
+]

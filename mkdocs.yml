@@ -1,29 +1,86 @@
-site_name: PyArud (بيعروض)
-site_description: The comprehensive Python library for Arabic prosody (Arud) analysis, featuring deep theoretical documentation and robust processing.
+site_name: PyArud (پَايْعَرُوضْ)
+site_description: Deterministic, zero-dependency Python engine, CLI, and Agent Skill for classical Arabic prosody (علم العروض), rhyme (علم القافية), and custom user-defined meters.
 site_url: https://cnemri.github.io/pyarud/
 repo_url: https://github.com/cnemri/pyarud
-repo_name: pyarud
+repo_name: cnemri/pyarud
+copyright: Copyright &copy; PyArud Contributors · MIT License
 
 theme:
   name: material
+  logo: assets/logo.svg
+  favicon: assets/favicon.svg
+  font:
+    text: Plus Jakarta Sans
+    code: JetBrains Mono
   features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - navigation.instant
+    - navigation.tracking
     - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
+    - search.suggest
+    - search.highlight
     - toc.follow
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
-      primary: teal
-      accent: purple
+      primary: custom
+      accent: custom
       toggle:
-        icon: material/brightness-7
+        icon: material/weather-night
         name: Switch to dark mode
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
-      primary: teal
-      accent: lime
+      primary: custom
+      accent: custom
       toggle:
-        icon: material/brightness-4
+        icon: material/weather-sunny
         name: Switch to light mode
+
+extra_css:
+  - stylesheets/extra.css
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/cnemri/pyarud
+      name: PyArud on GitHub
+    - icon: fontawesome/brands/python
+      link: https://pypi.org/project/pyarud/
+      name: PyArud on PyPI
+
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
 
 plugins:
   - search
@@ -38,18 +95,21 @@ plugins:
 
 nav:
   - Home: index.md
-  - Getting Started:
+  - Guide:
       - Installation: installation.md
       - Quick Start: quickstart.md
-  - Arudh Theory (علم العروض):
-      - Introduction & History: theory/introduction.md
-      - The Foundation (Components): theory/components.md
-      - Arudi Writing (الكتابة العروضية): theory/writing.md
-  - The Meters (البحور): meters.md
-  - Modifications (الزحافات والعلل): zihafs.md
-  - Technical Architecture: architecture.md
-  - Tutorials:
+      - Core Concepts: concepts.md
       - First Analysis: tutorials/first_analysis.md
       - Debugging Poetry: tutorials/debugging.md
-  - Cookbook: cookbook.md
-  - API Reference: api.md
+      - Cookbook: cookbook.md
+  - Prosody Reference:
+      - Introduction & History: theory/introduction.md
+      - Prosodic Components: theory/components.md
+      - Arudi Writing (الكتابة العروضية): theory/writing.md
+      - The 16 Classical Meters (البحور): meters.md
+      - Zihafat & 'Ilal (الزحافات والعلل): zihafs.md
+      - Custom & Free-Verse Meters: custom_meters.md
+  - CLI & Architecture:
+      - Command-Line Interface (CLI): cli.md
+      - Technical Architecture: architecture.md
+  - API: api.md

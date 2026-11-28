@@ -1,0 +1,685 @@
+/* ==========================================================================
+   PyArud (پَايْعَرُوضْ) — Andalusian-Abbasid Manuscript & Computational Prosody Theme
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
+
+:root {
+  --pyarud-font-arabic-display: 'Amiri', 'Traditional Arabic', Georgia, serif;
+  --pyarud-font-arabic-ui: 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', sans-serif;
+  --pyarud-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --pyarud-radius-sm: 8px;
+  --pyarud-radius-md: 12px;
+  --pyarud-radius-lg: 18px;
+  --pyarud-transition: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- Light Mode: Warm Archival Parchment & Andalusian Emerald ---------- */
+[data-md-color-scheme="default"] {
+  --pyarud-bg: #FAF7F1;
+  --pyarud-surface: #FFFFFF;
+  --pyarud-surface-alt: #F4EFE4;
+  --pyarud-surface-tint: #EFF6F5;
+  --pyarud-ink: #132238;
+  --pyarud-ink-muted: #4E5E72;
+  --pyarud-primary: #0F5C58;
+  --pyarud-primary-deep: #0B4340;
+  --pyarud-primary-soft: rgba(15, 92, 88, 0.09);
+  --pyarud-gold: #C28B2E;
+  --pyarud-gold-deep: #946514;
+  --pyarud-gold-soft: rgba(194, 139, 46, 0.12);
+  --pyarud-border: #E5DCCB;
+  --pyarud-border-strong: #D2C3A8;
+  --pyarud-valid: #1B7A54;
+  --pyarud-valid-bg: #EAF6F0;
+  --pyarud-zihaf: #9A6712;
+  --pyarud-zihaf-bg: #FCF4E2;
+  --pyarud-illah: #0F5C58;
+  --pyarud-illah-bg: #E7F4F3;
+  --pyarud-broken: #B83B48;
+  --pyarud-broken-bg: #FDEEEF;
+  --pyarud-shadow: 0 4px 18px rgba(19, 34, 56, 0.06);
+  --pyarud-shadow-lg: 0 12px 34px rgba(19, 34, 56, 0.09);
+
+  /* Material Theme Variable Overrides */
+  --md-default-bg-color: var(--pyarud-bg);
+  --md-default-fg-color: var(--pyarud-ink);
+  --md-default-fg-color--light: var(--pyarud-ink-muted);
+  --md-primary-fg-color: var(--pyarud-primary);
+  --md-primary-fg-color--light: #187570;
+  --md-primary-fg-color--dark: var(--pyarud-primary-deep);
+  --md-primary-bg-color: #FAF7F1;
+  --md-accent-fg-color: var(--pyarud-gold-deep);
+  --md-typeset-a-color: var(--pyarud-primary);
+  --md-code-bg-color: #F3EEE3;
+  --md-code-fg-color: #1A2B42;
+}
+
+/* ---------- Dark Mode: Nocturnal Lapis & Luminous Turquoise-Gold ---------- */
+[data-md-color-scheme="slate"] {
+  --pyarud-bg: #0C1420;
+  --pyarud-surface: #131F30;
+  --pyarud-surface-alt: #18273B;
+  --pyarud-surface-tint: #102833;
+  --pyarud-ink: #EFE9DE;
+  --pyarud-ink-muted: #A7B5C7;
+  --pyarud-primary: #2FA89B;
+  --pyarud-primary-deep: #1E7D73;
+  --pyarud-primary-soft: rgba(47, 168, 155, 0.14);
+  --pyarud-gold: #E6B85C;
+  --pyarud-gold-deep: #F2CB79;
+  --pyarud-gold-soft: rgba(230, 184, 92, 0.14);
+  --pyarud-border: #243449;
+  --pyarud-border-strong: #344B68;
+  --pyarud-valid: #45C491;
+  --pyarud-valid-bg: rgba(69, 196, 145, 0.13);
+  --pyarud-zihaf: #F0C46B;
+  --pyarud-zihaf-bg: rgba(230, 184, 92, 0.14);
+  --pyarud-illah: #52CFC1;
+  --pyarud-illah-bg: rgba(47, 168, 155, 0.16);
+  --pyarud-broken: #F27380;
+  --pyarud-broken-bg: rgba(242, 115, 128, 0.15);
+  --pyarud-shadow: 0 6px 22px rgba(0, 0, 0, 0.34);
+  --pyarud-shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.45);
+
+  /* Material Theme Variable Overrides */
+  --md-default-bg-color: var(--pyarud-bg);
+  --md-default-fg-color: var(--pyarud-ink);
+  --md-default-fg-color--light: var(--pyarud-ink-muted);
+  --md-primary-fg-color: #112638;
+  --md-primary-fg-color--light: #193852;
+  --md-primary-fg-color--dark: #0A1824;
+  --md-primary-bg-color: #EFE9DE;
+  --md-accent-fg-color: var(--pyarud-gold);
+  --md-typeset-a-color: var(--pyarud-primary);
+  --md-code-bg-color: #101A29;
+  --md-code-fg-color: #EAE4D8;
+}
+
+/* ---------- Header, Tabs & Navigation Polish ---------- */
+.md-header {
+  background: linear-gradient(135deg, #0D4F4C 0%, #0F5C58 55%, #134857 100%);
+  border-bottom: 1.5px solid rgba(230, 184, 92, 0.42);
+  box-shadow: 0 2px 14px rgba(8, 24, 34, 0.18);
+}
+
+[data-md-color-scheme="slate"] .md-header {
+  background: linear-gradient(135deg, #0B1826 0%, #102436 55%, #0D2D36 100%);
+  border-bottom: 1.5px solid rgba(230, 184, 92, 0.35);
+}
+
+.md-tabs {
+  background: #0B4340;
+  border-bottom: 1px solid rgba(230, 184, 92, 0.25);
+}
+
+[data-md-color-scheme="slate"] .md-tabs {
+  background: #0E1B2B;
+  border-bottom: 1px solid var(--pyarud-border);
+}
+
+.md-tabs__link {
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.md-tabs__link--active,
+.md-tabs__link:hover {
+  color: #FAE09E;
+}
+
+.md-header__button.md-logo img,
+.md-header__button.md-logo svg {
+  height: 1.75rem;
+  width: 1.75rem;
+}
+
+/* ---------- Typography & Content Refinement ---------- */
+.md-typeset h1 {
+  color: var(--pyarud-ink);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.md-typeset h2 {
+  color: var(--pyarud-ink);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  border-bottom: 1px solid var(--pyarud-border);
+  padding-bottom: 0.32em;
+}
+
+.md-typeset table:not([class]) {
+  background: var(--pyarud-surface);
+  border: 1px solid var(--pyarud-border);
+  border-radius: var(--pyarud-radius-md);
+  overflow: hidden;
+  box-shadow: var(--pyarud-shadow);
+}
+
+.md-typeset table:not([class]) th {
+  background: var(--pyarud-surface-alt);
+  color: var(--pyarud-ink);
+  font-weight: 700;
+  border-bottom: 1.5px solid var(--pyarud-border-strong);
+}
+
+.md-typeset table:not([class]) td {
+  border-top: 1px solid var(--pyarud-border);
+}
+
+.md-typeset pre > code {
+  border-radius: var(--pyarud-radius-md);
+  border: 1px solid var(--pyarud-border);
+}
+
+.md-typeset .admonition,
+.md-typeset details {
+  border-radius: var(--pyarud-radius-md);
+  box-shadow: var(--pyarud-shadow);
+}
+
+/* ---------- Arabic & Syllabic Inline Typography ---------- */
+.arabic-display {
+  font-family: var(--pyarud-font-arabic-display);
+  font-size: 1.5rem;
+  line-height: 2.2;
+  direction: rtl;
+  unicode-bidi: isolate;
+  color: var(--pyarud-ink);
+}
+
+.arabic-inline {
+  font-family: var(--pyarud-font-arabic-ui);
+  font-size: 1.06em;
+  line-height: 1.85;
+  direction: rtl;
+  unicode-bidi: isolate;
+}
+
+.bits-mono {
+  font-family: var(--pyarud-font-mono);
+  font-size: 0.86em;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.08em;
+  padding: 0.14em 0.45em;
+  border-radius: 6px;
+  background: var(--pyarud-surface-alt);
+  border: 1px solid var(--pyarud-border);
+}
+
+.bit-1 {
+  color: var(--pyarud-primary);
+  font-weight: 700;
+}
+
+.bit-0 {
+  color: var(--pyarud-gold-deep);
+  font-weight: 700;
+}
+
+.bit-del {
+  color: var(--pyarud-broken);
+  text-decoration: line-through;
+  text-decoration-thickness: 1.8px;
+  opacity: 0.82;
+  padding: 0 0.05em;
+}
+
+/* ---------- Landing Hero (.pyarud-hero) ---------- */
+.pyarud-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--pyarud-radius-lg);
+  padding: 2.6rem 2.4rem 2.3rem;
+  margin: 0 0 2rem;
+  background:
+    radial-gradient(circle at 88% 16%, rgba(194, 139, 46, 0.22) 0%, transparent 46%),
+    radial-gradient(circle at 12% 92%, rgba(47, 168, 155, 0.24) 0%, transparent 50%),
+    linear-gradient(135deg, #0B3F3D 0%, #0F5C58 52%, #132C44 100%);
+  border: 1.5px solid rgba(230, 184, 92, 0.42);
+  box-shadow: var(--pyarud-shadow-lg);
+  color: #FAF7F1;
+}
+
+[data-md-color-scheme="slate"] .pyarud-hero {
+  background:
+    radial-gradient(circle at 88% 16%, rgba(230, 184, 92, 0.16) 0%, transparent 46%),
+    radial-gradient(circle at 12% 92%, rgba(47, 168, 155, 0.2) 0%, transparent 50%),
+    linear-gradient(135deg, #0D1D2E 0%, #11363A 54%, #102033 100%);
+  border-color: rgba(230, 184, 92, 0.34);
+}
+
+.pyarud-hero::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(247, 220, 148, 0.18);
+  pointer-events: none;
+}
+
+.pyarud-hero-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 52rem;
+}
+
+.pyarud-hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.28rem 0.78rem;
+  border-radius: 999px;
+  background: rgba(250, 247, 241, 0.11);
+  border: 1px solid rgba(247, 220, 148, 0.36);
+  color: #FAE09E;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.pyarud-hero-title {
+  margin: 0 0 0.65rem;
+  font-size: clamp(2rem, 4.2vw, 3rem);
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: #FFFFFF;
+}
+
+.pyarud-hero-ar {
+  font-family: var(--pyarud-font-arabic-display);
+  font-weight: 700;
+  color: #FAE09E;
+  font-size: 1.08em;
+  margin-inline-start: 0.35rem;
+  unicode-bidi: isolate;
+}
+
+.pyarud-hero-subtitle {
+  margin: 0 0 1.55rem;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: rgba(250, 247, 241, 0.88);
+  max-width: 44rem;
+}
+
+.pyarud-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.pyarud-hero-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.65rem 1.25rem;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: transform var(--pyarud-transition), box-shadow var(--pyarud-transition), background var(--pyarud-transition);
+}
+
+.pyarud-hero-actions a:first-child {
+  background: linear-gradient(135deg, #E6B85C 0%, #D19833 100%);
+  color: #132238;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+}
+
+.pyarud-hero-actions a:first-child:hover {
+  transform: translateY(-1px);
+  background: linear-gradient(135deg, #F2CA74 0%, #DCA43D 100%);
+  color: #0D192B;
+}
+
+.pyarud-hero-actions a:not(:first-child) {
+  background: rgba(255, 255, 255, 0.1);
+  color: #FAF7F1;
+  border: 1px solid rgba(250, 247, 241, 0.32);
+}
+
+.pyarud-hero-actions a:not(:first-child):hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(247, 220, 148, 0.65);
+  color: #FFFFFF;
+}
+
+/* ---------- 4-Stat Metric Strip (.pyarud-metrics) ---------- */
+.pyarud-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin: 1.5rem 0 2rem;
+}
+
+.pyarud-metric {
+  background: var(--pyarud-surface);
+  border: 1px solid var(--pyarud-border);
+  border-top: 3px solid var(--pyarud-gold);
+  border-radius: var(--pyarud-radius-md);
+  padding: 1.05rem 1.1rem;
+  box-shadow: var(--pyarud-shadow);
+  text-align: center;
+}
+
+.pyarud-metric strong {
+  display: block;
+  font-size: 1.45rem;
+  line-height: 1.2;
+  font-weight: 800;
+  color: var(--pyarud-primary);
+  margin-bottom: 0.2rem;
+}
+
+.pyarud-metric span {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--pyarud-ink-muted);
+  font-weight: 600;
+}
+
+/* ---------- Feature Cards Grid (.pyarud-cards) ---------- */
+.pyarud-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.05rem;
+  margin: 1.4rem 0 2.2rem;
+}
+
+.pyarud-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--pyarud-surface);
+  border: 1px solid var(--pyarud-border);
+  border-radius: var(--pyarud-radius-md);
+  padding: 1.25rem 1.3rem;
+  box-shadow: var(--pyarud-shadow);
+  transition: transform var(--pyarud-transition), border-color var(--pyarud-transition), box-shadow var(--pyarud-transition);
+}
+
+.pyarud-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--pyarud-gold);
+  box-shadow: var(--pyarud-shadow-lg);
+}
+
+.pyarud-card h3 {
+  margin: 0 0 0.45rem;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--pyarud-ink);
+}
+
+.pyarud-card p {
+  margin: 0 0 0.75rem;
+  font-size: 0.88rem;
+  line-height: 1.58;
+  color: var(--pyarud-ink-muted);
+  flex: 1 1 auto;
+}
+
+.pyarud-card a {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--pyarud-primary);
+  text-decoration: none;
+}
+
+.pyarud-card a:hover {
+  color: var(--pyarud-gold-deep);
+}
+
+/* ---------- Classical Arabic Couplet Card (.verse-couplet) ---------- */
+.verse-couplet {
+  background: var(--pyarud-surface);
+  border: 1px solid var(--pyarud-border);
+  border-inline-start: 4px solid var(--pyarud-gold);
+  border-radius: var(--pyarud-radius-md);
+  margin: 1.35rem 0;
+  overflow: hidden;
+  box-shadow: var(--pyarud-shadow);
+}
+
+.verse-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.65rem 1.15rem;
+  background: var(--pyarud-surface-alt);
+  border-bottom: 1px solid var(--pyarud-border);
+}
+
+.verse-meter-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.68rem;
+  border-radius: 999px;
+  background: var(--pyarud-primary-soft);
+  border: 1px solid rgba(15, 92, 88, 0.22);
+  color: var(--pyarud-primary);
+  font-family: var(--pyarud-font-arabic-ui);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+[data-md-color-scheme="slate"] .verse-meter-badge {
+  border-color: rgba(47, 168, 155, 0.35);
+}
+
+.verse-poet {
+  font-family: var(--pyarud-font-arabic-ui);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--pyarud-ink-muted);
+}
+
+.verse-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.9rem 1.25rem;
+  padding: 1.25rem 1.5rem;
+  direction: rtl;
+  font-family: var(--pyarud-font-arabic-display);
+  font-size: clamp(1.32rem, 2.2vw, 1.62rem);
+  line-height: 2.18;
+  color: var(--pyarud-ink);
+}
+
+.verse-sadr {
+  text-align: center;
+}
+
+.verse-ajuz {
+  text-align: center;
+}
+
+.verse-divider {
+  color: var(--pyarud-gold);
+  font-size: 1.1rem;
+  user-select: none;
+  opacity: 0.85;
+  text-align: center;
+}
+
+.verse-footer {
+  padding: 0.7rem 1.15rem;
+  background: var(--pyarud-surface-tint);
+  border-top: 1px solid var(--pyarud-border);
+  font-size: 0.82rem;
+  color: var(--pyarud-ink-muted);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
+/* ---------- Foot Scansion Strip (.foot-strip & .foot-chip) ---------- */
+.foot-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  direction: rtl;
+  padding: 0.85rem 1.15rem 1rem;
+  background: var(--pyarud-surface);
+  border-top: 1px dashed var(--pyarud-border);
+}
+
+/* Standalone foot-strip outside a .verse-couplet */
+.md-typeset > .foot-strip {
+  border: 1px solid var(--pyarud-border);
+  border-radius: var(--pyarud-radius-md);
+  margin: 1rem 0 1.4rem;
+  box-shadow: var(--pyarud-shadow);
+}
+
+.foot-chip {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 6.4rem;
+  padding: 0.5rem 0.78rem;
+  border-radius: var(--pyarud-radius-sm);
+  border: 1px solid var(--pyarud-border);
+  background: var(--pyarud-surface-alt);
+  text-align: center;
+  transition: transform var(--pyarud-transition);
+}
+
+.foot-chip:hover {
+  transform: translateY(-1px);
+}
+
+.foot-chip--salim {
+  background: var(--pyarud-valid-bg);
+  border-color: rgba(27, 122, 84, 0.34);
+}
+
+.foot-chip--zihaf {
+  background: var(--pyarud-zihaf-bg);
+  border-color: rgba(194, 139, 46, 0.42);
+}
+
+.foot-chip--illah {
+  background: var(--pyarud-illah-bg);
+  border-color: rgba(15, 92, 88, 0.38);
+}
+
+.foot-chip--broken {
+  background: var(--pyarud-broken-bg);
+  border-color: rgba(184, 59, 72, 0.45);
+}
+
+.foot-ar {
+  font-family: var(--pyarud-font-arabic-display);
+  font-size: 1.22rem;
+  font-weight: 700;
+  line-height: 1.9;
+  color: var(--pyarud-ink);
+}
+
+.foot-bits {
+  font-family: var(--pyarud-font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  direction: ltr;
+  color: var(--pyarud-primary);
+  margin-top: 0.05rem;
+}
+
+.foot-chip--zihaf .foot-bits {
+  color: var(--pyarud-zihaf);
+}
+
+.foot-chip--illah .foot-bits {
+  color: var(--pyarud-illah);
+}
+
+.foot-chip--broken .foot-bits {
+  color: var(--pyarud-broken);
+}
+
+.foot-meta {
+  font-family: var(--pyarud-font-arabic-ui);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--pyarud-ink-muted);
+  margin-top: 0.16rem;
+  line-height: 1.45;
+}
+
+/* ---------- Al-Khalil Circles Figure (.circles-figure) ---------- */
+.circles-figure {
+  margin: 1.6rem 0 2rem;
+  padding: 0.9rem;
+  background: var(--pyarud-surface);
+  border: 1px solid var(--pyarud-border);
+  border-radius: var(--pyarud-radius-lg);
+  box-shadow: var(--pyarud-shadow);
+  text-align: center;
+}
+
+.circles-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--pyarud-radius-md);
+  margin: 0 auto;
+}
+
+.circles-figure figcaption {
+  margin-top: 0.75rem;
+  font-size: 0.84rem;
+  color: var(--pyarud-ink-muted);
+  font-weight: 500;
+  line-height: 1.55;
+}
+
+/* ---------- Responsive Breakpoints ---------- */
+@media (max-width: 960px) {
+  .pyarud-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pyarud-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .pyarud-hero {
+    padding: 1.75rem 1.35rem;
+  }
+  .pyarud-cards {
+    grid-template-columns: 1fr;
+  }
+  .verse-body {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+    padding: 1rem 1.1rem;
+  }
+  .verse-divider {
+    line-height: 1;
+    font-size: 0.9rem;
+  }
+  .foot-chip {
+    min-width: 5.4rem;
+    padding: 0.42rem 0.6rem;
+  }
+}

@@ -23,10 +23,10 @@ CLASSICAL_ARABIC_METERS_DATASET = [
             ("تَرَى بَعَرَ الأَرْآمِ فِي عَرَصَاتِهَا", "وَقِيعَانِهَا كَأَنَّهُ حَبُّ فُلْفُلِ"),
         ],
     },
-    # 2. المديد (Al-Madeed) - تام
+    # 2. المديد (Al-Madeed) - مجزوء وجوباً (6 تفعيلات: فاعلاتن فاعلن فاعلاتن × 2)
     {
         "meter": "madeed",
-        "variation": "tam",
+        "variation": "majzoo",
         "poet": "مهلهل بن ربيعة (الزير سالم) وصفي الدين الحلي",
         "title": "يا لبكر أنشروا لي كليبا",
         "verses": [
@@ -159,12 +159,15 @@ CLASSICAL_ARABIC_METERS_DATASET = [
     {
         "meter": "rajaz",
         "variation": "manhook",
-        "poet": "ورقة بن نوفل / دريد بن الصمة",
+        "poet": "دريد بن الصمة (شاهد منهوك الرجز في الكافي وميزان الذهب)",
         "title": "يا ليتني فيها جذع",
         "verses": [
+            # يَا لَيْتَنِي فِيهَا جَذَعْ = مستفعلن مستفعلن (1010110 1010110)
             ("يَا لَيْتَنِي فِيهَا جَذَعْ", ""),
+            # أَخُبُّ فِيهَا وَأَضَعْ = متفعلن مفتعلن (110110 101110)
             ("أَخُبُّ فِيهَا وَأَضَعْ", ""),
-            ("مَعَ الَّذِينَ يَنْصُرُونْ", ""),
+            # أَقُودُ وَطْفَاءَ الزَّمَعْ = متفعلن مستفعلن (110110 1010110) — authentic 3rd line of Durayd's Manhook
+            ("أَقُودُ وَطْفَاءَ الزَّمَعْ", ""),
         ],
     },
     # 14. الرمل (Al-Ramal) - تام
@@ -179,16 +182,30 @@ CLASSICAL_ARABIC_METERS_DATASET = [
             ("كَمْ عَمِيرٍ كَانَ فِيهَا عَامِرًا", "قَدْ ثَوَى فِي لَحْدِهِ وَهْوَ كَسِيرُ"),
         ],
     },
-    # 15. مجزوء الرمل (Majzoo al-Ramal)
+    # 15. الرمل التام المحذوف العروض والضرب (Al-Ramal Tam — 3 feet/shatr: فاعلاتن فاعلاتن فاعلن)
     {
         "meter": "ramal",
-        "variation": "majzoo",
+        "variation": "tam",
         "poet": "ابن زيدون",
         "title": "يا غزالا زانه لين الغزل",
         "verses": [
+            # Fixed label from mislabeled 'majzoo' -> 'tam': each hemistich has 3 feet (فاعلاتن فاعلاتن فاعلن)
             ("يَا غَزَالاً زَانَهُ لِينُ الغَزَلْ", "جَادَكَ الغَيْثُ إِذَا الغَيْثُ هَمَلْ"),
             ("هَلْ دَرَى مَنْ حَلَّ أَرْجَاءَ الحِمَى", "أَنَّ قَلْبِي قَدْ ثَوَى حَيْثُ حَلَلْ"),
             ("كُلَّمَا جَادَتْ بِدَمْعٍ عَيْنُهُ", "فَاضَ دَمْعِي مِثْلَ غَيْثٍ مُنْهَمِلْ"),
+        ],
+    },
+    # 15b. مجزوء الرمل (Majzoo al-Ramal — 2 feet/shatr: فاعلاتن فاعلاتن × 2)
+    {
+        "meter": "ramal",
+        "variation": "majzoo",
+        "poet": "شواهد العروض وأبو فراس الحمداني",
+        "title": "مقفرات دارسات",
+        "verses": [
+            # مُقْفِرَاتٌ دَارِسَاتٌ = فاعلاتن فاعلاتن (1011010 1011010)
+            ("مُقْفِرَاتٌ دَارِسَاتٌ", "مِثْلُ آيَاتِ الزَّبُورِ"),
+            ("يَا خَلِيلَيَّ ارْبَعَا لِي", "وَاسْأَلَا الرَّبْعَ المُحِيلَا"),
+            ("صَاحِبٌ لَمَّا أَسَاءَ", "أَتْبَعَ الدَّلْوَ الرَّشَاءَ"),
         ],
     },
     # 16. السريع (Al-Saree)
@@ -299,16 +316,31 @@ CLASSICAL_ARABIC_METERS_DATASET = [
             ("أَلَا قُلْ لِذَاكَ الحَبِيبِ", "أَمَا لَكَ فِينَا نَصِيبُ"),
         ],
     },
-    # 25. المتدارك / الخبب / المحدث (Al-Mutadarak / Al-Khabab)
+    # 25. المتدارك / الخبب / المحدث (Al-Mutadarak Tam — 4 feet/shatr: فاعلن × 4)
     {
         "meter": "mutadarak",
         "variation": "tam",
-        "poet": "أبو نواس وصفي الدين الحلي",
+        "poet": "أبو نواس والحصري القيرواني وصفي الدين الحلي",
         "title": "حركات المحدث تنتقل",
         "verses": [
             ("حَرَكَاتُ المُحْدَثِ تَنْتَقِلُ", "فَعِلُنْ فَعِلُنْ فَعِلُنْ فَعِلُ"),
             ("جَاءَنَا عَامِرٌ سَالِمًا صَالِحًا", "بَعْدَمَا كَانَ مَا كَانَ مِنْ هَمِّهِ"),
+            # Replaced misfiled 3-foot Majzoo line (moved to #26 below) with authentic 4-foot Khabab Tam
+            ("يَا لَيْلُ الصَّبُّ مَتَى غَدُهُ", "أَقِيَامُ السَّاعَةِ مَوْعِدُهُ"),
+        ],
+    },
+    # 26. مجزوء المتدارك (Majzoo al-Mutadarak — 3 feet/shatr: فاعلن × 3)
+    {
+        "meter": "mutadarak",
+        "variation": "majzoo",
+        "poet": "شواهد العروض (الكافي وميزان الذهب)",
+        "title": "قف على دارهم وابكين",
+        "verses": [
+            # قِفْ عَلَى دَارِهِمْ وَابْكِيَنْ = فاعلن فاعلن فاعلن (10110 × 3)
             ("قِفْ عَلَى دَارِهِمْ وَابْكِيَنْ", "بَيْنَ تِلْكَ الرُّبَى وَالدِّمَنْ"),
+            # التذييل (فاعلانْ 101100): هَذِهِ دَارُهُمْ أَقْفَرَتْ / أَمْ زَبُورٌ مَحَتْهَا الدُّهُورْ
+            ("هَذِهِ دَارُهُمْ أَقْفَرَتْ", "أَمْ زَبُورٌ مَحَتْهَا الدُّهُورْ"),
+            ("مَا لِسَلْمَى بِذَاتِ الغَضَا", "هَاجَرَتْنِي وَلَمْ أَجْفُهَا"),
         ],
     },
 ]
@@ -336,7 +368,7 @@ def test_classical_dataset_meter_classification(
     assert poem_analysis.meter_key == expected_meter, (
         f"Poem '{poem_entry['title']}' expected '{expected_meter}', got '{poem_analysis.meter_key}'"
     )
-    assert poem_analysis.average_score >= 0.85
+    assert 0.85 <= poem_analysis.average_score <= 1.0
 
     # Test each verse individually
     for sadr, ajuz in verses:
@@ -345,4 +377,5 @@ def test_classical_dataset_meter_classification(
             f"Failed on '{sadr}' / '{ajuz}'. Expected meter {expected_meter}, got {analysis.meter_key} "
             f"(Score: {analysis.score})"
         )
-        assert analysis.score >= 0.85, f"Confidence score too low ({analysis.score}) for '{sadr}'"
+        assert 0.85 <= analysis.score <= 1.0, f"Score out of [0.85, 1.0] ({analysis.score}) for '{sadr}'"
+        assert analysis.is_valid is True, f"Authentic classical verse marked invalid: '{sadr}' / '{ajuz}'"

@@ -1,84 +1,83 @@
 # Core Concepts
 
-Understanding how PyArud (بيعروض) analyzes poetry requires familiarity with a few key concepts from Arabic prosody (Arud).
-
-## 1. The Arudi Pattern
-
-At its core, Arud is binary. Every letter in a spoken poem is either:
-- **Mutaharrik (Moved)**: Has a vowel (Fatha, Damma, Kasra). Represented as `1`.
-- **Sakin (Still)**: Has a Sukun or is a long vowel (Alif, Waw, Ya). Represented as `0`.
-
-PyArud converts your text into this binary string.
-**Example:**
-`فَعُولُنْ` (Fa-u-lun) -> `11010`
+Understanding how **PyArud** (<span class="arabic-inline" dir="rtl">پَايْعَرُوضْ</span>) analyzes Arabic poetry builds on four foundational concepts from classical Farahidian prosody (*علم العروض*).
 
 ---
 
-## 2. Meters (Buhur)
+## 1. The Arudi Binary Pattern
 
-Arabic poetry is classified into 16 standard meters (Buhur), each defined by a specific rhythm of feet (Tafila).
+Arabic prosody reduces spoken verse to a pure binary cadence:
 
-Below is the list of meters supported by PyArud, along with their standard mnemonic (Meftah) and feet.
+- **Mutaharrik (<span class="arabic-inline" dir="rtl">متحرك</span> — <span class="bits-mono"><span class="bit-1">1</span></span> / `/`)**: A consonant carrying a short vowel (*Fatha*, *Damma*, or *Kasra*).
+- **Sakin (<span class="arabic-inline" dir="rtl">ساكن</span> — <span class="bits-mono"><span class="bit-0">0</span></span> / `0`)**: A quiescent consonant (`ْ`) or a long vowel letter (`ا`, `و`, `ي`).
 
-| Meter (Bahr) | Mnemonic (Meftah) | Standard Feet |
-| :--- | :--- | :--- |
-| **Tawil** | طَوِيلٌ لَهُ دُونَ الْبُحُورِ فَضَائِلُ | `Fa'ulun Mafa'ilun Fa'ulun Mafa'ilun` |
-| **Madid** | لِمَدِيدِ الشِّعْرِ عِنْدِي صِفَاتُ | `Fa'ilatun Fa'ilun Fa'ilatun` |
-| **Basit** | إِنَّ الْبَسِيطَ لَدَيْهِ يُبْسَطُ الْأَمَلُ | `Mustaf'ilun Fa'ilun Mustaf'ilun Fa'ilun` |
-| **Wafir** | بُحُورُ الشِّعْرِ وَافِرُهَا جَمِيلُ | `Mufa'alatun Mufa'alatun Fa'ulun` |
-| **Kamil** | كَمُلَ الْجَمَالُ مِنَ الْبُحُورِ الْكَامِلُ | `Mutafa'ilun Mutafa'ilun Mutafa'ilun` |
-| **Hazaj** | عَلَى الْأَهْزَاجِ تَسْهِيلُ | `Mafa'ilun Mafa'ilun` |
-| **Rajaz** | فِي أَبْحُرِ الْأَرْجَازِ بَحْرٌ يَسْهُلُ | `Mustaf'ilun Mustaf'ilun Mustaf'ilun` |
-| **Ramal** | رَمَلُ الْأَبْحُرِ يَرْوِيهِ الثِّقَاتُ | `Fa'ilatun Fa'ilatun Fa'ilatun` |
-| **Saree** | بَحْرٌ سَرِيعٌ مَا لَهُ سَاحِلُ | `Mustaf'ilun Mustaf'ilun Fa'ilun` |
-| **Munsarih** | مُنْسَرِحٌ فِيهِ يُضْرَبُ الْمَثَلُ | `Mustaf'ilun Maf'ulatu Mufta'ilun` |
-| **Khafif** | يَا خَفِيفاً خَفَّتْ بِهِ الْحَرَكَاتُ | `Fa'ilatun Mustaf'ilun Fa'ilatun` |
-| **Mudhari** | تَعَدَّ مَعَ الْعَوَاقِلْ | `Mafa'ilun Fa'ilatun` |
-| **Muqtadhib** | اقْتَضِبْ كَمَا سَأَلُوا | `Maf'ulatu Mufta'ilun` |
-| **Mujtath** | إِنْ جُثَّتِ الْحَرَكَاتُ | `Mustaf'ilun Fa'ilatun` |
-| **Mutakarib** | عَنِ الْمُتَقَارِبِ قَالَ الْخَلِيلُ | `Fa'ulun Fa'ulun Fa'ulun Fa'ulun` |
-| **Mutadarak** | حَرَكَاتُ الْمُحْدَثِ تَنْتَقِلُ | `Fa'ilun Fa'ilun Fa'ilun Fa'ilun` |
+PyArud compiles Arabic text into a `1:1` synchronized Arudi phonetic string and binary sequence:
+
+<div class="foot-strip" dir="rtl">
+  <div class="foot-chip foot-chip--salim">
+    <span class="foot-ar">فَعُولُنْ</span>
+    <span class="foot-bits"><span class="bit-1">1</span><span class="bit-1">1</span><span class="bit-0">0</span><span class="bit-1">1</span><span class="bit-0">0</span></span>
+    <span class="foot-meta">Fa'ulun · وتد مجموع + سبب خفيف</span>
+  </div>
+  <div class="foot-chip foot-chip--salim">
+    <span class="foot-ar">مَفَاعِيلُنْ</span>
+    <span class="foot-bits"><span class="bit-1">1</span><span class="bit-1">1</span><span class="bit-0">0</span><span class="bit-1">1</span><span class="bit-0">0</span><span class="bit-1">1</span><span class="bit-0">0</span></span>
+    <span class="foot-meta">Mafa'ilun · وتد مجموع + سببان</span>
+  </div>
+  <div class="foot-chip foot-chip--salim">
+    <span class="foot-ar">مُسْتَفْعِلُنْ</span>
+    <span class="foot-bits"><span class="bit-1">1</span><span class="bit-0">0</span><span class="bit-1">1</span><span class="bit-0">0</span><span class="bit-1">1</span><span class="bit-1">1</span><span class="bit-0">0</span></span>
+    <span class="foot-meta">Mustaf'ilun · سببان + وتد مجموع</span>
+  </div>
+</div>
 
 ---
 
-## 3. Variations (Zihaf & Ellah)
+## 2. The 16 Classical Meters (البحور الستة عشر)
 
-Poets often deviate from the standard pattern. These deviations are strictly categorized.
+| Meter (Bahr) | Key (`MeterKey`) | Mnemonic (المفتاح) | Standard Feet (per Shatr) |
+| :--- | :--- | :--- | :--- |
+| **Al-Taweel** | `taweel` | <span class="arabic-inline" dir="rtl">طَوِيلٌ لَهُ دُونَ الْبُحُورِ فَضَائِلُ</span> | <span class="arabic-inline" dir="rtl">فعولن مفاعيلن فعولن مفاعيلن</span> |
+| **Al-Madeed** | `madeed` | <span class="arabic-inline" dir="rtl">لِمَدِيدِ الشِّعْرِ عِنْدِي صِفَاتُ</span> | <span class="arabic-inline" dir="rtl">فاعلاتن فاعلن فاعلاتن</span> |
+| **Al-Baseet** | `baseet` | <span class="arabic-inline" dir="rtl">إِنَّ الْبَسِيطَ لَدَيْهِ يُبْسَطُ الْأَمَلُ</span> | <span class="arabic-inline" dir="rtl">مستفعلن فاعلن مستفعلن فاعلن</span> |
+| **Al-Wafer** | `wafer` | <span class="arabic-inline" dir="rtl">بُحُورُ الشِّعْرِ وَافِرُهَا جَمِيلُ</span> | <span class="arabic-inline" dir="rtl">مفاعلتن مفاعلتن فعولن</span> |
+| **Al-Kamel** | `kamel` | <span class="arabic-inline" dir="rtl">كَمُلَ الْجَمَالُ مِنَ الْبُحُورِ الْكَامِلُ</span> | <span class="arabic-inline" dir="rtl">متفاعلن متفاعلن متفاعلن</span> |
+| **Al-Hazaj** | `hazaj` | <span class="arabic-inline" dir="rtl">عَلَى الْأَهْزَاجِ تَسْهِيلُ</span> | <span class="arabic-inline" dir="rtl">مفاعيلن مفاعيلن</span> |
+| **Al-Rajaz** | `rajaz` | <span class="arabic-inline" dir="rtl">فِي أَبْحُرِ الْأَرْجَازِ بَحْرٌ يَسْهُلُ</span> | <span class="arabic-inline" dir="rtl">مستفعلن مستفعلن مستفعلن</span> |
+| **Al-Ramal** | `ramal` | <span class="arabic-inline" dir="rtl">رَمَلُ الْأَبْحُرِ يَرْوِيهِ الثِّقَاتُ</span> | <span class="arabic-inline" dir="rtl">فاعلاتن فاعلاتن فاعلاتن</span> |
+| **Al-Saree** | `saree` | <span class="arabic-inline" dir="rtl">بَحْرٌ سَرِيعٌ مَا لَهُ سَاحِلُ</span> | <span class="arabic-inline" dir="rtl">مستفعلن مستفعلن فاعلن</span> |
+| **Al-Munsareh** | `munsareh` | <span class="arabic-inline" dir="rtl">مُنْسَرِحٌ فِيهِ يُضْرَبُ الْمَثَلُ</span> | <span class="arabic-inline" dir="rtl">مستفعلن مفعولاتُ مفتعلن</span> |
+| **Al-Khafeef** | `khafeef` | <span class="arabic-inline" dir="rtl">يَا خَفِيفاً خَفَّتْ بِهِ الْحَرَكَاتُ</span> | <span class="arabic-inline" dir="rtl">فاعلاتن مستفعِ لن فاعلاتن</span> |
+| **Al-Mudhare** | `mudhare` | <span class="arabic-inline" dir="rtl">تُعَدُّ الْمُضَارِعَاتُ</span> | <span class="arabic-inline" dir="rtl">مفاعيلُ فاعِ لاتن</span> |
+| **Al-Muqtadheb** | `muqtadheb` | <span class="arabic-inline" dir="rtl">اِقْتَضِبْ كَمَا سَأَلُوا</span> | <span class="arabic-inline" dir="rtl">مفعولاتُ مفتعلن</span> |
+| **Al-Mujtath** | `mujtath` | <span class="arabic-inline" dir="rtl">إِنْ جُثَّتِ الْحَرَكَاتُ</span> | <span class="arabic-inline" dir="rtl">مستفعِ لن فاعلاتن</span> |
+| **Al-Mutakareb** | `mutakareb` | <span class="arabic-inline" dir="rtl">عَنِ الْمُتَقَارِبِ قَالَ الْخَلِيلُ</span> | <span class="arabic-inline" dir="rtl">فعولن فعولن فعولن فعولن</span> |
+| **Al-Mutadarak** | `mutadarak` | <span class="arabic-inline" dir="rtl">حَرَكَاتُ الْمُحْدَثِ تَنْتَقِلُ</span> | <span class="arabic-inline" dir="rtl">فاعلن فاعلن فاعلن فاعلن</span> |
 
-### Zihaf (Relaxation)
-Changes that occur in the "Hashw" (internal feet) of the verse. They are usually optional and do not have to be consistent throughout the poem.
+PyArud also ships an opt-in pack (`include_muhmal=True`) for the **6 neglected Farahidian circle meters** (*البحور المهملة*) and supports custom user-defined & free-verse meters — see [Custom Meters](custom_meters.md).
 
-| Name | Description | Example |
-| :--- | :--- | :--- |
-| **Khaban** | Deletion of the 2nd letter. | `Mustaf'ilun` -> `Mutaf'ilun` |
-| **Tay** | Deletion of the 4th letter. | `Mustaf'ilun` -> `Musta'ilun` |
-| **Qabadh** | Deletion of the 5th letter. | `Fa'ulun` -> `Fa'ulu` |
-| **Kaff** | Deletion of the 7th letter. | `Fa'ilatun` -> `Fa'ilatu` |
-| **Idmar** | Quieting the 2nd moved letter. | `Mutafa'ilun` -> `Mutfa'ilun` (becomes `Mustaf'ilun`) |
-| **Asab** | Quieting the 5th moved letter. | `Mufa'alatun` -> `Mufa'altun` |
+---
 
-### Ellah (Defect/Cause)
-Changes that usually occur in the "Arudh" (end of first hemistich) or "Dharb" (end of second hemistich). Once applied, they often must be consistent throughout the poem.
+## 3. Variations: Zihaf & 'Ilah (الزحاف والعلة)
 
-| Name | Description |
+!!! info "Interior Freedom vs. Cadence Binding"
+    - **Zihaf (<span class="arabic-inline" dir="rtl">الزحاف</span>)**: Non-binding modification of a *Sabab* letter in interior (*Hashw*) feet (e.g., *Khaban*, *Tay*, *Qabadh*, *Kaff*, *Idmar*, *Asab*).
+    - **'Ilah (<span class="arabic-inline" dir="rtl">العلة</span>)**: Binding structural addition or deletion occurring strictly in the *Arudh* (end of Sadr) and *Dharb* (end of Ajuz) (e.g., *Hadhf*, *Qataf*, *Qataa*, *Qasar*, *Batr*, *Hathath*, *Salam*, *Kasf*, *Waqf*, *Tarfeel*, *Tatheel*, *Tasbeegh*).
+
+See [Zihafs & 'Ilal](zihafs.md) for visual bit-level transformation tables.
+
+---
+
+## 4. Two-Stage Deterministic Scansion & Diagnostics
+
+PyArud runs a unified formal grammar engine with zero probabilistic guesswork:
+
+1. **Exact Formal Grammar Parsing**: Every hemistich candidate is parsed against all registered meter grammars via suffix-pruned exact DFS (or bounded NFA/DP for free-verse meters), checking exact Arudh–Dharb pairings, *التصريع* (Tasri'), *المراقبة*, and *المعاقبة*. Competing classical exact matches are disambiguated by Farahidian foot-level rules, primary reading priority, and Zihaf cost.
+2. **Slot-Level Viterbi DP Diagnosis**: When a verse is broken or irregular, PyArud runs slot-level Levenshtein Viterbi dynamic programming directly over each meter's foot slots to pinpoint every defective foot:
+
+| `FootStatus` | Meaning |
 | :--- | :--- |
-| **Hadhf** | Removal of the last light syllable (Sabab Khafif). |
-| **Qataa** | Cutting the end of a Watad Majmu' and quieting the previous letter. |
-| **Batr** | A combination of Hadhf and Qataa (severe reduction). |
-| **Tatheel** | Adding a letter to the end (increasing length). |
-| **Tarfeel** | Adding a syllable to the end. |
-
----
-
-## 4. Pattern Matching Strategy
-
-PyArud uses a **Greedy Matching** strategy to analyze verses.
-
-1.  **Identification**: It first detects the meter that best fits the overall line.
-2.  **Segmentation**: It tries to map the binary string of your verse to the valid feet of that meter.
-3.  **Optimization**: If a perfect match isn't found, it looks for the longest valid foot (standard or modified by Zihaf) that matches the current position.
-4.  **Error Reporting**:
-    *   If it finds text that matches a foot, it marks it `ok`.
-    *   If it finds text but it doesn't match any valid variation, it marks it `broken`.
-    *   If the verse ends prematurely, it marks the remaining feet as `missing`.
-    *   If there are leftover syllables after the verse is complete, it marks them as `extra_bits`.
+| `ok` | Matches a permitted foot or Zihaf/'Ilah variation cleanly. |
+| `broken` | Segment deviates from every allowed variation at that slot. |
+| `missing` | Hemistich ended before this foot could be formed. |
+| `extra_bits` | Unmatched leftover syllables remain after the final foot. |

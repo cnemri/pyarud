@@ -1,76 +1,136 @@
 # Step-by-Step Analysis Tutorial
 
-In this tutorial, we will manually walk through the process of analyzing a verse, breaking it, and understanding how PyArud "sees" the poem.
+In this tutorial, we walk through analyzing a classical Arabic verse, inspecting its synchronized foot-by-foot scansion, intentionally breaking its meter, and seeing how PyArud's Viterbi DP localizes the exact defective foot.
+
+---
 
 ## The Verse
 
-We will use a famous line from Al-Mutanabbi (Meter: Basit):
+We begin with a celebrated *Al-Baseet* verse by **Al-Mutanabbi**:
 
-> **أَنَامُ مِلْءَ جُفُونِي عَنْ شَوَارِدِهَا** ... **وَيَسْهَرُ الْخَلْقُ جَرَّاهَا وَيَخْتَصِمُ**
+<div class="verse-couplet">
+  <div class="verse-header">
+    <span class="verse-meter-badge">بحر البسيط · Al-Baseet (Tam)</span>
+    <span class="verse-poet">أبو الطيب المتنبي · Al-Mutanabbi</span>
+  </div>
+  <div class="verse-body" dir="rtl">
+    <div class="verse-sadr">أَنَامُ مِلْءَ جُفُونِي عَنْ شَوَارِدِهَا</div>
+    <div class="verse-divider" aria-hidden="true">❖</div>
+    <div class="verse-ajuz">وَيَسْهَرُ الْخَلْقُ جَرَّاهَا وَيَخْتَصِمُ</div>
+  </div>
+</div>
 
-*(I sleep with my eyelids full, ignoring its stray thoughts ... while the people stay awake because of them, arguing)*
+---
 
-## Step 1: The Arudi Conversion
+## Step 1: Arudi Phonetic Alignment
 
-Before looking for patterns, we must convert "Written Arabic" to "Spoken Arabic" (Arudi style).
+First, PyArud compiles standard Arabic spelling into phonetic Arudi script and a `1:1` aligned binary pattern (<span class="bits-mono"><span class="bit-1">1</span></span> = *Mutaharrik*, <span class="bits-mono"><span class="bit-0">0</span></span> = *Sakin*):
 
 ```python
-from pyarud.arudi import ArudiConverter
+from pyarud import ArudiConverter
 
 converter = ArudiConverter()
 sadr = "أَنَامُ مِلْءَ جُفُونِي عَنْ شَوَارِدِهَا"
 
-arudi_text, pattern = converter.prepare_text(sadr)
-
-print(f"Arudi Text: {arudi_text}")
-print(f"Pattern:    {pattern}")
+alignment = converter.align_pattern(sadr)
+print(f"Arudi Text: {alignment.arudi_text}")
+print(f"Pattern:    {alignment.pattern}")
 ```
 
-**Output:**
-- **Arudi Text**: `أنام ملء جفوني عن شواردها` (Notice: letters pronounced but not written are added, and vice versa. Here, it's mostly straight forward).
-- **Pattern**: `11011011101010110110`
+---
 
-## Step 2: Identifying the Meter
+## Step 2: Full Meter & Foot Scansion
 
-The pattern starts with `1101` (`Fa'ilun`) or `1010` (`Mustaf'ilun` via Khaban?).
-
-Let's run it through the processor.
+Now pass both hemistichs to `ArudProcessor.analyze_verse()`:
 
 ```python
-from pyarud.processor import ArudhProcessor
+from pyarud import ArudProcessor, format_verse_report
 
-processor = ArudhProcessor()
-verse = [
-    ("أَنَامُ مِلْءَ جُفُونِي عَنْ شَوَارِدِهَا", "وَيَسْهَرُ الْخَلْقُ جَرَّاهَا وَيَخْتَصِمُ")
-]
+processor = ArudProcessor()
+analysis = processor.analyze_verse(
+    "أَنَامُ مِلْءَ جُفُونِي عَنْ شَوَارِدِهَا",
+    "وَيَسْهَرُ الْخَلْقُ جَرَّاهَا وَيَخْتَصِمُ",
+)
 
-result = processor.process_poem(verse)
-print(result['meter'])
+print(f"Detected meter: {analysis.meter_key} ({analysis.meter_name_ar}, {analysis.bahr_type})")
+print(f"Score: {analysis.score:.2%} | Valid: {analysis.is_valid}")
+print(format_verse_report(analysis, lang="en", style="pretty", color=False))
 ```
-**Output**: `baseet`
 
-## Step 3: Introducing a Defect
+PyArud parses the Sadr cleanly into *Al-Baseet Tam* (`مستفعلن فاعلن مستفعلن فاعلن` with permitted *Khaban* zihafs):
 
-Let's intentionally break the rhythm to see how PyArud handles it. We will remove the word "ملء" (mil'a) from the first hemistich.
+<div class="foot-strip" dir="rtl">
+  <div class="foot-chip foot-chip--zihaf">
+    <span class="foot-ar">مَفَاعِلُنْ</span>
+    <span class="foot-bits"><span class="bit-1">1</span><span class="bit-1">1</span><span class="bit-0">0</span><span class="bit-1">1</span><span class="bit-1">1</span><span class="bit-0">0</span></span>
+    <span class="foot-meta">أنام مل · الخبن (OK)</span>
+  </div>
+  <div class="foot-chip foot-chip--zihaf">
+    <span class="foot-ar">فَعِلُنْ</span>
+    <span class="foot-bits"><span class="bit-1">1</span><span class="bit-1">1</span><span class="bit-1">1</span><span class="bit-0">0</span></span>
+    <span class="foot-meta">ء جفو · الخبن (OK)</span>
+  </div>
+  <div class="foot-chip foot-chip--salim">
+    <span class="foot-ar">مُسْتَفْعِلُنْ</span>
+    <span class="foot-bits"><span class="bit-1">1</span><span class="bit-0">0</span><span class="bit-1">1</span><span class="bit-0">0</span><span class="bit-1">1</span><span class="bit-1">1</span><span class="bit-0">0</span></span>
+    <span class="foot-meta">ني عن شوا · سالمة (OK)</span>
+  </div>
+  <div class="foot-chip foot-chip--zihaf">
+    <span class="foot-ar">فَعِلُنْ</span>
+    <span class="foot-bits"><span class="bit-1">1</span><span class="bit-1">1</span><span class="bit-1">1</span><span class="bit-0">0</span></span>
+    <span class="foot-meta">ردها · الخبن (العروض OK)</span>
+  </div>
+</div>
 
-**Broken Sadr**: `أَنَامُ جُفُونِي عَنْ شَوَارِدِهَا`
+---
+
+## Step 3: Introducing a Metrical Defect
+
+Now remove <span class="arabic-inline" dir="rtl">مِلْءَ</span> from the Sadr and pass `forced_meter="baseet"` so PyArud aligns the damaged verse against *Al-Baseet* via slot-level Viterbi DP:
 
 ```python
-broken_verse = [
-    ("أَنَامُ جُفُونِي عَنْ شَوَارِدِهَا", "وَيَسْهَرُ الْخَلْقُ جَرَّاهَا وَيَخْتَصِمُ")
-]
+broken = processor.analyze_verse(
+    "أَنَامُ جُفُونِي عَنْ شَوَارِدِهَا",
+    "وَيَسْهَرُ الْخَلْقُ جَرَّاهَا وَيَخْتَصِمُ",
+    forced_meter="baseet",
+)
 
-# Force 'baseet' because we know what it SHOULD be
-result = processor.process_poem(broken_verse, meter_name="baseet")
-
-# Inspect the Sadr
-sadr_feet = result['verses'][0]['sadr_analysis']
-for foot in sadr_feet:
-    print(f"Expected: {foot['expected_pattern']:<10} | Got: {foot['actual_segment']:<10} | Status: {foot['status']}")
+print(f"Valid: {broken.is_valid} | Score: {broken.score:.2%}")
+if broken.sadr:
+    for foot in broken.sadr.feet:
+        print(
+            f"Foot {foot.foot_index + 1}: [{foot.status}] "
+            f"expected={foot.expected_pattern:<8} got={foot.actual_segment:<8} "
+            f"arudi=«{foot.arudi_text}»"
+        )
+for err in broken.errors:
+    print("Error:", err)
 ```
 
-**Output Analysis:**
-1.  **Foot 1**: `Mustaf'ilun` (1010110). Our text `أَنَامُ جُ` (A-na-mu-ju) -> `11011`. This doesn't match well.
-2.  PyArud will try to find the *best* match. It might flag the first foot as broken, or "eat" the wrong characters.
+Notice how the slot-level Viterbi DP keeps feet 2, 3, and 4 aligned while isolating the exact damage to **Foot 1**:
 
-By forcing the meter (`meter_name="baseet"`), you tell PyArud: *"I expect this structure. Tell me where the text deviates."* This is powerful for educational tools or auto-correct features.
+<div class="foot-strip" dir="rtl">
+  <div class="foot-chip foot-chip--broken">
+    <span class="foot-ar">أنا</span>
+    <span class="foot-bits"><span class="bit-1">1</span><span class="bit-1">1</span><span class="bit-0">0</span></span>
+    <span class="foot-meta">BROKEN · expected 11110</span>
+  </div>
+  <div class="foot-chip foot-chip--zihaf">
+    <span class="foot-ar">فَعِلُنْ</span>
+    <span class="foot-bits"><span class="bit-1">1</span><span class="bit-1">1</span><span class="bit-1">1</span><span class="bit-0">0</span></span>
+    <span class="foot-meta">م جفو · OK</span>
+  </div>
+  <div class="foot-chip foot-chip--salim">
+    <span class="foot-ar">مُسْتَفْعِلُنْ</span>
+    <span class="foot-bits"><span class="bit-1">1</span><span class="bit-0">0</span><span class="bit-1">1</span><span class="bit-0">0</span><span class="bit-1">1</span><span class="bit-1">1</span><span class="bit-0">0</span></span>
+    <span class="foot-meta">ني عن شوا · OK</span>
+  </div>
+  <div class="foot-chip foot-chip--zihaf">
+    <span class="foot-ar">فَعِلُنْ</span>
+    <span class="foot-bits"><span class="bit-1">1</span><span class="bit-1">1</span><span class="bit-1">1</span><span class="bit-0">0</span></span>
+    <span class="foot-meta">ردها · OK</span>
+  </div>
+</div>
+
+!!! tip "Why `forced_meter` Is Essential During Composition"
+    Passing `forced_meter="baseet"` (or `--meter baseet` in the CLI) tells PyArud *"I intend Al-Baseet — show me every foot where my draft deviates."* If an unregistered meter key is passed, PyArud raises `MeterNotFoundError` cleanly instead of silently failing.

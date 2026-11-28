@@ -1,17 +1,10 @@
 """
-Enumerations for Arabic Prosody and Metric Analysis.
+Enumerations for Arabic Prosody, Meters, and Rhyme Analysis.
 """
 
 from __future__ import annotations
 
-from enum import Enum
-
-
-class StrEnum(str, Enum):
-    """String-compatible Enum for Python 3.10+ support."""
-
-    def __str__(self) -> str:
-        return str(self.value)
+from enum import StrEnum
 
 
 class MeterKey(StrEnum):
@@ -44,6 +37,18 @@ class MeterVariation(StrEnum):
     MASHTOOR = "mashtoor"
     MANHOOK = "manhook"
     MUKHALLA = "mukhalla"
+    MUHMAL = "muhmal"
+    TAFEELA = "tafeela"
+    CUSTOM = "custom"
+    UNKNOWN = "unknown"
+
+
+class MeterTier(StrEnum):
+    """Classification tier controlling meter provenance and tie-break precedence."""
+
+    CLASSICAL = "classical"
+    MUHMAL = "muhmal"
+    CUSTOM = "custom"
 
 
 class FootStatus(StrEnum):
@@ -60,3 +65,29 @@ class RhymeType(StrEnum):
 
     MUTLAQAH = "mutlaqah"  # المطلقة (Vocalized Rawi)
     MUQAYYADAH = "muqayyadah"  # المقيدة (Sakin Rawi)
+
+
+class RhymeFaultType(StrEnum):
+    """Classical Arabic rhyme faults (عيوب القافية)."""
+
+    IQWA = "iqwa"  # الإقواء
+    ISRAF = "israf"  # الإصراف
+    IKFA = "ikfa"  # الإكفاء
+    IJAZAH = "ijazah"  # الإجازة
+    SINAD_RIDF = "sinad_ridf"  # سناد الردف
+    SINAD_TASEES = "sinad_tasees"  # سناد التأسيس
+    SINAD_HADHW = "sinad_hadhw"  # سناد الحذو
+    SINAD_ISHBA = "sinad_ishba"  # سناد الإشباع
+    SINAD_TAWJIH = "sinad_tawjih"  # سناد التوجيه
+    ITA = "ita"  # الإيطاء
+
+
+__all__ = [
+    "FootStatus",
+    "MeterKey",
+    "MeterTier",
+    "MeterVariation",
+    "RhymeFaultType",
+    "RhymeType",
+    "StrEnum",
+]
